@@ -20,20 +20,18 @@ export default function YeastPage() {
         <section aria-labelledby="volume" className="space-y-5">
           <h2 id="volume" className="text-3xl">1. Volume</h2>
           <p>
-            Imagine a single baker’s yeast cell in a transparent box, eight
-            micrometers on a side. How much of the box does it fill?
+            Divide the space inside an 8.5-liter shoebox into 100 trillion
+            equal parts. Each part is <strong>85 µm³</strong>, about the
+            volume of a yeast cell.
           </p>
           <p>
-            We looked at 205 <i>Saccharomyces cerevisiae</i>{" "}
-            mother cells that had formed a bud by the three-hour mark in a
-            microscopy experiment. At that point the median cell occupied <strong>63 µm³</strong>,
-            about one eighth of the box. The middle 95% spanned roughly{" "}
-            <strong>43 to 102 µm³</strong>.
+            For <i>Saccharomyces cerevisiae</i> in fermentation, we’ll start
+            with a working range of <strong>27–270 µm³</strong> per cell.
           </p>
 
           <figure className="py-3">
             <div className="grid grid-cols-3 gap-2 text-center sm:gap-6">
-              {[43, 63, 102].map((volume) => (
+              {[27, 85, 270].map((volume) => (
                 <div key={volume}>
                   <CellInBox volume={volume} />
                   <div className="mt-2 tabular-nums">{volume} µm³</div>
@@ -41,38 +39,70 @@ export default function YeastPage() {
               ))}
             </div>
             <figcaption className="mt-4 text-center text-base italic opacity-80">
-              Three volumes at the same scale. Each cube is 8 µm across.
+              Each cube is 10 µm on a side.
             </figcaption>
           </figure>
 
           <p>
-            These estimates come from the outlines of living cells. We can
-            see their length and width in the images. We have to infer their
-            depth. The smallest and largest estimates were 20 and 116 µm³.
-            A different strain, a newborn daughter or even the same cell an
-            hour later could fall outside this range.
-          </p>
-          <p>
-            Suppose a model reads the yeast genome and predicts the size of
-            each compartment in the cell. In a 63 µm³ cell, a vacuole
-            occupying 20 µm³ would leave at most 43 µm³ for everything
-            outside it. Even a model that predicts each size well on its
-            own can fail this test when we put the cell together.
+            Any prediction we make from the genome must respect that space. In an 85 µm³ cell, a 20 µm³ vacuole leaves at
+            most 65 µm³ for everything outside it.
           </p>
 
           <details className="border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e]">
             <summary className="cursor-pointer underline-offset-4 hover:underline">
-              Data and calculation
+              Assumptions and data
             </summary>
             <div className="mt-4 space-y-4 [&_a]:underline [&_a]:underline-offset-4">
               <p>
-                We used the{" "}
+                The shoebox measures 34 × 25 × 10 cm. The comparison counts
+                cell volume alone, with no gaps between cells. The drawings
+                use ellipsoids with a length-to-width ratio of 1.25.
+              </p>
+              <p>
+                <strong>How wide a range?</strong> The endpoints are modeling
+                choices. We allow roughly a factor of three either side of
+                85 µm³. Some of the underlying studies report only averages
+                or medians, so the spread depends on assumptions about
+                variation within each study. We can’t assign a percentage
+                of fermentation cells that will fall inside this range.
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li><strong>27–270 µm³</strong> for an initial model of ordinary fermentation.</li>
+                <li><strong>10–550 µm³</strong> to test sensitivity to growth phase and stress.</li>
+                <li><strong>1–5,000 µm³</strong> as a loose numerical check for implausible model outputs.</li>
+              </ul>
+              <p>
+                <strong>How extreme is the permissive model?</strong> In
+                our sample below, the smallest estimate (20 µm³) was 20 times
+                the 1 µm³ floor. The largest (116 µm³) was about 1/43 of the
+                5,000 µm³ ceiling.
+              </p>
+              <p>
+                Other experiments push closer to both limits. In one{" "}
+                <a href="https://doi.org/10.1073/pnas.2531280123">small-cell strain</a>,
+                the most common volume was about 9 µm³. In a{" "}
+                <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209301#pone-0209301-g004">giant-cell experiment</a>,
+                the group of largest mother cells averaged over 1,200 µm³,
+                about a quarter of our ceiling. Neither study establishes
+                a record for an individual cell.
+              </p>
+              <p>
+                For scale, a{" "}
+                <a href="https://doi.org/10.3390/s24196271">laser diffraction study</a>{" "}
+                reported median diameters of 4.61 and 5.73 µm in two yeast
+                suspensions, equivalent to spheres of 51 and 99 µm³. In{" "}
+                <a href="https://doi.org/10.1093/femsyr/foy052">cold fermentation</a>,
+                the reported critical diameter reached 10.2 µm, about 556 µm³
+                for a sphere. These measurements describe different stages
+                and populations.
+              </p>
+              <p>
+                <strong>One laboratory sample.</strong> For comparison, we used the{" "}
                 <a href="https://doi.org/10.7488/ds/3427">microscopy data</a>{" "}
                 from{" "}
                 <a href="https://doi.org/10.7554/eLife.79812">Pietsch et al. (2023)</a>,
                 figure 4. The authors estimated volumes from two-dimensional
-                outlines using a geometric model. The drawings above use
-                simplified ellipsoids with a length-to-width ratio of 1.25.
+                outlines using a geometric model.
               </p>
               <p>
                 In <code className="break-all text-sm">Fig4_glucose_lowglucose_glucose_myo1_whi5.h5</code>,
@@ -85,8 +115,8 @@ export default function YeastPage() {
               <VolumeDistribution />
               <p>
                 Sorting the 205 estimates and setting aside five at each
-                end leaves 195 (95.1%), from 43.17 to 101.94 µm³. The median
-                was 62.61 µm³. This interval describes the spread in this
+                end leaves 195 (95.1%), from 43.17 to 101.94 µm³. The median
+                was 62.61 µm³. This interval describes the spread in this
                 sample. It gives no guarantee that another sample will have the same range.
               </p>
             </div>
@@ -98,9 +128,9 @@ export default function YeastPage() {
 }
 
 function CellInBox({ volume }: { volume: number }) {
-  // Orthographic projection of an 8 µm cube at 16 SVG units per µm.
+  // Orthographic projection of a 10 µm cube at 12.8 SVG units per µm.
   // The long axis lies in the image plane. V = 4πab²/3, a = 1.25b.
-  const radius = 16 * Math.cbrt((3 * volume) / (4 * Math.PI * 1.25));
+  const radius = 12.8 * Math.cbrt((3 * volume) / (4 * Math.PI * 1.25));
   const shade = `cell-${volume}`;
   return (
     <svg viewBox="-100 -96 200 192" aria-hidden="true" className="w-full">
@@ -126,7 +156,7 @@ function CellInBox({ volume }: { volume: number }) {
 }
 
 function VolumeDistribution() {
-  // Counts in 5 µm³ bins, starting at 20 and ending just below 120.
+  // Counts in 5 µm³ bins, starting at 20 and ending just below 120.
   const counts = [2, 0, 0, 1, 5, 16, 35, 26, 31, 28, 23, 14, 11, 5, 1, 1, 4, 1, 0, 1];
   return (
     <figure>
@@ -149,7 +179,7 @@ function VolumeDistribution() {
           <text key={value} x={20 + (value - 20) * 5} y="147" textAnchor="middle" fontSize="21" fill="currentColor">{value}</text>
         ))}
       </svg>
-      <figcaption className="text-center italic">Number of cells by volume (5 µm³ per bar)</figcaption>
+      <figcaption className="text-center italic">Number of cells by volume (5 µm³ per bar)</figcaption>
     </figure>
   );
 }
