@@ -162,16 +162,121 @@ export default function YeastPage() {
             </details>
           </aside>
         </section>
+        <section aria-labelledby="surface-area" className="mt-14 space-y-5">
+          <h2 id="surface-area" className="text-3xl">2. Surface area</h2>
+          <p>
+            How much surface does it take to enclose 85 µm³? A sphere does
+            it with <strong>93.5 µm²</strong>. Every other shape takes more.
+          </p>
+          <p>
+            Stretch the sphere until it’s twice as long as it is wide,
+            keeping the same volume. Its surface area grows by just 7.7%.<sup>
+              <a id="ref-geometry" href="#surface-geometry" aria-label="Footnote 3, the geometric minimum" className="px-1 underline">3</a>
+            </sup>
+          </p>
+          <figure className="py-3">
+            <div className="grid grid-cols-3 gap-2 text-center sm:gap-6">
+              {[1, 1.1324, 2].map((ratio, i) => (
+                <div key={ratio}>
+                  <CellInBox volume={85} ratio={ratio} />
+                  <div className="mt-2 tabular-nums">{spheroidArea(85, ratio).toFixed(1)} µm²</div>
+                  <div className="text-base italic opacity-80">{["Sphere", "Median shape", "2 to 1"][i]}</div>
+                </div>
+              ))}
+            </div>
+            <figcaption className="mt-4 text-center text-base italic opacity-80">
+              Three shapes, each enclosing 85 µm³. Each cube is 10 µm on a side.
+            </figcaption>
+          </figure>
+          <p>
+            The mother cells we examined were only slightly elongated.
+            At the median length-to-width ratio, a smooth oval cell needs
+            just <strong>0.27% more surface</strong> than a sphere.<sup>
+              <a id="ref-shape" href="#surface-shape" aria-label="Footnote 4, estimating cell shape" className="px-1 underline">4</a>
+            </sup>
+          </p>
+          <p>
+            A genome can encode many kinds of transport proteins. How many
+            can fit on the cell at once? Volume gives us a lower bound on
+            the surface area. To set an upper bound on the number of
+            proteins, we still need to know how much membrane is folded
+            into that surface and how much space each protein occupies.
+          </p>
+          <aside aria-label="Surface area footnotes" className="space-y-4 border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e] [&_a]:underline [&_a]:underline-offset-4">
+            <details>
+              <summary className="cursor-pointer font-semibold">3. The geometric minimum</summary>
+              <div id="surface-geometry" className="mt-3 scroll-mt-16 space-y-4">
+                <p>
+                  The isoperimetric inequality applies to any closed surface of
+                  area <i>A</i> enclosing a volume <i>V</i>. Equality holds
+                  for a sphere.
+                </p>
+                <p className="text-center text-xl italic">A³ ≥ 36πV²</p>
+                <p>
+                  For each volume in our prior, we can calculate the minimum
+                  area by taking the cube root of 36πV². The range
+                  27–270 µm³ maps to minima of 43.5–202.0 µm². Its 94.9%
+                  prior probability carries over to those minima. An actual
+                  surface can exceed 202 µm² even within that volume range.{" "}
+                  <a href="#ref-geometry" aria-label="Back to footnote 3 reference">↩</a>
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary className="cursor-pointer font-semibold">4. Estimating shape from cell outlines</summary>
+              <div id="surface-shape" className="mt-3 scroll-mt-20 space-y-4">
+                <p>
+                  We used the manually curated outlines in{" "}
+                  <a href="https://doi.org/10.7488/ds/3427">Pietsch et al.’s image archive</a>{" "}
+                  (<code className="break-all text-sm">cnn_training_data.zip</code>).
+                  We kept mothers with a labeled bud and measured each mother
+                  separately. We excluded outlines that touched the image edge,
+                  failed to enclose an area or had disconnected pieces.
+                </p>
+                <p>
+                  For each filled outline, we found the ellipse with matching
+                  second moments. We took the median axis ratio for each
+                  tracked mother, giving 152 tracks from 1,161 outlines.
+                  The median ratio was 1.13. The 5th and 95th percentiles
+                  were 1.04 and 1.26.
+                </p>
+                <p>
+                  To estimate surface area, we assumed the long axis lay
+                  in the image plane and the depth equaled the width.
+                  For each resulting spheroid, we divided its area by the
+                  area of a sphere of equal volume. The 5th, 50th and 95th
+                  percentiles of this ratio were 1.0003, 1.0027 and 1.0089.
+                </p>
+                <p>
+                  For a provisional shape prior, give each track equal weight
+                  and multiply the minimum area by its ratio. Pairing these
+                  ratios at random with volumes assumes shape and size are
+                  independent. The images leave tilt, depth and fine membrane
+                  folds unresolved, so this prior describes the smooth cell
+                  body alone.{" "}
+                  <a href="#ref-shape" aria-label="Back to footnote 4 reference">↩</a>
+                </p>
+              </div>
+            </details>
+          </aside>
+        </section>
       </article>
     </main>
   );
 }
 
-function CellInBox({ volume }: { volume: number }) {
+function spheroidArea(volume: number, ratio: number) {
+  const b = Math.cbrt((3 * volume) / (4 * Math.PI * ratio));
+  const e = Math.sqrt(1 - 1 / (ratio * ratio));
+  const angleFactor = e === 0 ? 1 : Math.asin(e) / e;
+  return 2 * Math.PI * b * b * (1 + ratio * angleFactor);
+}
+
+function CellInBox({ volume, ratio = 1.25 }: { volume: number; ratio?: number }) {
   // Orthographic projection of a 10 µm cube at 12.8 SVG units per µm.
-  // The long axis lies in the image plane. V = 4πab²/3, a = 1.25b.
-  const radius = 12.8 * Math.cbrt((3 * volume) / (4 * Math.PI * 1.25));
-  const shade = `cell-${volume}`;
+  // The long axis lies in the image plane. V = 4πab²/3, a = ratio × b.
+  const radius = 12.8 * Math.cbrt((3 * volume) / (4 * Math.PI * ratio));
+  const shade = `cell-${volume}-${String(ratio).replace(".", "-")}`;
   return (
     <svg viewBox="-100 -96 200 192" aria-hidden="true" className="w-full">
       <defs>
@@ -186,7 +291,7 @@ function CellInBox({ volume }: { volume: number }) {
         <path d="M-28 -87V35L-86 70M-28 35L86 52" strokeDasharray="4 4" opacity=".36" />
         <path d="M-86 -52L-28 -87L86 -70V52L28 87L-86 70Z" opacity=".65" />
       </g>
-      <g transform={`rotate(-24) scale(${radius * 1.25} ${radius})`}>
+      <g transform={`rotate(-24) scale(${radius * ratio} ${radius})`}>
         <ellipse rx="1" ry="1" fill={`url(#${shade})`} stroke="#824126" strokeWidth=".028" />
         <ellipse rx=".93" ry=".93" fill="none" stroke="#ffe2a1" strokeWidth=".017" opacity=".8" />
       </g>
