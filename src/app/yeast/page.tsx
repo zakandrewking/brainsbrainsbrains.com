@@ -260,76 +260,69 @@ export default function YeastPage() {
             </details>
           </aside>
         </section>
-        <section aria-labelledby="mass" className="mt-14 space-y-5">
-          <h2 id="mass" className="text-3xl">3. Mass</h2>
+        <section aria-labelledby="dna" className="mt-14 space-y-5">
+          <h2 id="dna" className="text-3xl">3. DNA</h2>
           <p>
-            How much would the 100 trillion yeast cells from our shoebox
-            weigh? About <strong>9.4 kilograms</strong>. The same volume of
-            water weighs 8.5 kilograms.<sup>
-              <a id="ref-density" href="#mass-density" aria-label="Footnote 5, measuring yeast density" className="px-1 underline">5</a>
+            Lay the DNA of all 16 nuclear chromosomes in the baker’s yeast
+            reference genome end to end. It stretches about <strong>4.1 millimeters</strong>. That’s roughly
+            750 times the diameter of our cell.<sup>
+              <a id="ref-length" href="#dna-length" aria-label="Footnote 5, measuring DNA length" className="px-1 underline">5</a>
+            </sup>
+          </p>
+          <ChromosomeLengths />
+          <p>
+            Even the shortest chromosome spans 14 cell diameters. Yet if
+            we treat the DNA as a thread two nanometers thick, all 16
+            together occupy just <strong>0.013 µm³</strong>.<sup>
+              <a id="ref-packing" href="#dna-packing" aria-label="Footnote 6, packing DNA" className="px-1 underline">6</a>
             </sup>
           </p>
           <p>
-            A single 85 µm³ cell has a mass of about <strong>94 picograms</strong>,
-            including the water inside it.
+            A diploid cell starts with two sets of chromosomes. By the
+            time it finishes copying its DNA, it holds twice as much DNA.
+            Any model of the growing cell has to make room for that DNA
+            and the proteins that package it, while keeping the genes
+            the cell needs accessible.
           </p>
-          <MassBalance />
-          <p>
-            Suppose we predict a mass of 170 pg from a yeast genome.
-            That’s plausible for a cell of 153 µm³. For a cell of 85 µm³,
-            the same prediction would make it twice as dense as water.
-            We can use density to check whether our predictions of mass
-            and volume make sense together.<sup>
-              <a id="ref-mass" href="#mass-prior" aria-label="Footnote 6, predicting mass from volume" className="px-1 underline">6</a>
-            </sup>
-          </p>
-          <aside aria-label="Mass footnotes" className="space-y-4 border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e] [&_a]:underline [&_a]:underline-offset-4">
+          <aside aria-label="DNA footnotes" className="space-y-4 border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e] [&_a]:underline [&_a]:underline-offset-4">
             <details>
-              <summary className="cursor-pointer font-semibold">5. Measuring yeast density</summary>
-              <div id="mass-density" className="mt-3 scroll-mt-16 space-y-4">
+              <summary className="cursor-pointer font-semibold">5. From base pairs to millimeters</summary>
+              <div id="dna-length" className="mt-3 scroll-mt-16 space-y-4">
                 <p>
-                  <a href="https://doi.org/10.1128/jb.158.2.701-704.1984">Baldwin and Kubitschek (1984)</a>{" "}
-                  found an average density of 1.1126 g/mL for growing
-                  <i> S. cerevisiae</i> in a density gradient.{" "}
-                  <a href="https://doi.org/10.1073/pnas.0901851107">Bryan et al. (2010)</a>{" "}
-                  combined measurements of buoyant mass and volume. They
-                  reported 1.1029 g/mL for a different strain, W303.
-                  Both studies found that density varies over the cell cycle.
+                  The 16 nuclear chromosomes in the{" "}
+                  <a href="https://hgdownload.soe.ucsc.edu/goldenPath/sacCer3/bigZips/sacCer3.chrom.sizes">S288C reference assembly</a>{" "}
+                  total 12,071,326 base pairs, excluding mitochondrial DNA.
+                  At about 0.34 nm per base pair along the double helix, that
+                  gives 4.10 mm. A sphere of volume 85 µm³ has a diameter
+                  of 5.46 µm.
                 </p>
                 <p>
-                  We use 1.11 g/mL for the cell and approximately 1 g/mL
-                  for water. A cubic micrometer of water weighs about one
-                  picogram, a trillionth of a gram. The shoebox comparison
-                  adds up the cells alone, excluding any liquid between them.{" "}
-                  <a href="#ref-density" aria-label="Back to footnote 5 reference">↩</a>
+                  The drawing follows the reference sequence. Actual lengths
+                  vary. For example, the reference represents roughly two
+                  copies of a{" "}
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10581546/">repeated stretch of ribosomal DNA</a>{" "}
+                  on chromosome XII. A typical cell carries around a hundred copies per set.{" "}
+                  <a href="#ref-length" aria-label="Back to footnote 5 reference">↩</a>
                 </p>
               </div>
             </details>
             <details>
-              <summary className="cursor-pointer font-semibold">6. Predicting mass from volume</summary>
-              <div id="mass-prior" className="mt-3 scroll-mt-16 space-y-4">
+              <summary className="cursor-pointer font-semibold">6. Packing DNA into a cell</summary>
+              <div id="dna-packing" className="mt-3 scroll-mt-16 space-y-4">
                 <p>
-                  Mass equals density times volume. For each possible cell,
-                  we draw its volume once and use that same value to calculate
-                  both mass and minimum surface area.
-                </p>
-                <p className="text-center text-xl italic">m = ρV</p>
-                <p>
-                  As a first approximation, we treat density and volume as
-                  independent. For density ρ in g/mL we give ln(ρ/1.11) a
-                  normal distribution with mean zero and standard deviation
-                  0.02. This puts the middle 95% between 1.07 and 1.15 g/mL.
-                  We chose that spread to allow more variation than the
-                  difference between the two study averages. The studies
-                  alone can’t establish the spread across fermentations.
+                  A cylinder with a radius of 0.001 µm and a length of
+                  4,104 µm has a volume of π × 0.001² × 4,104 ≈ 0.013 µm³.
+                  This estimate covers bare DNA. The space occupied by
+                  chromatin also depends on how DNA wraps around proteins
+                  and how the resulting fibers fold.
                 </p>
                 <p>
-                  With the <a href="#volume-bayes">volume prior</a>, the
-                  middle 95% of predicted wet masses spans about 29–302 pg.
-                  Fix the volume at 85 µm³ and that interval shrinks to
-                  91–98 pg. Most of our uncertainty about mass comes from
-                  the size of the cell.{" "}
-                  <a href="#ref-mass" aria-label="Back to footnote 6 reference">↩</a>
+                  Using these reference lengths, the total doubles from 4.1 to 8.2 mm during replication in
+                  a haploid cell, and from 8.2 to 16.4 mm in a diploid.
+                  Once we know the number of chromosome copies and how far
+                  replication has progressed, we can constrain DNA content
+                  independently of cell volume.{" "}
+                  <a href="#ref-packing" aria-label="Back to footnote 6 reference">↩</a>
                 </p>
               </div>
             </details>
@@ -404,52 +397,37 @@ function VolumeDistribution() {
   );
 }
 
-function MassBalance() {
+function ChromosomeLengths() {
+  // S288C (sacCer3), chromosomes I–XVI. One SVG unit along x represents 1 µm.
+  const lengths = [
+    230218, 813184, 316620, 1531933, 576874, 270161, 1090940, 562643,
+    439888, 745751, 666816, 1078177, 924431, 784333, 1091291, 948066,
+  ];
+  const labels = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split(" ");
+  const radius = Math.cbrt(3 * 85 / (4 * Math.PI));
+
   return (
     <figure className="py-2">
-      <svg viewBox="0 0 580 225" className="mx-auto w-full max-w-xl"
-        role="img" aria-label="An equal-arm balance. One 94 picogram yeast cell balances 85 picograms of water plus a 9 picogram weight.">
-        <defs>
-          <radialGradient id="water" cx="33%" cy="25%" r="78%">
-            <stop stopColor="#edf4ef" />
-            <stop offset=".65" stopColor="#99bfbd" />
-            <stop offset="1" stopColor="#497b81" />
-          </radialGradient>
-          <linearGradient id="brass">
-            <stop stopColor="#9b6030" />
-            <stop offset=".35" stopColor="#ffda93" />
-            <stop offset="1" stopColor="#aa6d33" />
-          </linearGradient>
-        </defs>
-        <g stroke="currentColor" strokeLinejoin="round" strokeLinecap="round" fill="none">
-          <path d="M215 180H365M245 180L283 158H297L335 180M283 158L288 32H292L297 158" strokeWidth="2" />
-          <path d="M106 36L290 20L474 36L290 31Z" fill="currentColor" strokeWidth="2" />
-          <circle cx="290" cy="26" r="9" fill="url(#brass)" strokeWidth="2" />
-          {[106, 474].map((x) => (
-            <g key={x} transform={`translate(${x},36)`}>
-              <path d="M-92 118L0 0L92 118" strokeWidth="1.6" />
-              <circle r="4" fill="currentColor" />
-              <path d="M-92 118H92Q80 136 0 136T-92 118Z" strokeWidth="2" />
-            </g>
-          ))}
+      <svg viewBox="0 0 600 436" className="w-full" role="img"
+        aria-label="One yeast cell is 5.46 micrometers across. The reference chromosomes range from 78 micrometers for I to 521 micrometers for IV.">
+        <g fill="currentColor" fontSize="20">
+          <circle cx={58 + radius} cy="18" r={radius} />
+          <text x="85" y="25" fontStyle="italic">One cell</text>
+          <path d="M404 18H504M404 12V24M504 12V24" stroke="currentColor" strokeWidth="1.6" />
+          <text x="515" y="25">100 µm</text>
         </g>
-        <g transform="translate(106,119.1) rotate(-24)">
-          <ellipse rx="41.77" ry="33.42" fill="url(#cell-85-1-25)" stroke="#824126" strokeWidth="1.4" />
-          <ellipse rx="39" ry="31" fill="none" stroke="#ffe2a1" />
-        </g>
-        <circle cx="468" cy="118" r="36" fill="url(#water)" stroke="#497b81" strokeWidth="1.3" />
-        <path d="M442 109Q447 94 463 92" stroke="white" strokeWidth="4" opacity=".6" fill="none" strokeLinecap="round" />
-        <g fill="url(#brass)" stroke="#75431d" strokeWidth="1.5">
-          <circle cx="531" cy="119" r="6" />
-          <path d="M514 154L519 125H543L548 154Z" />
-        </g>
-        <g fill="currentColor" textAnchor="middle" fontSize="23">
-          <text x="106" y="208">94 pg</text>
-          <text x="474" y="208">85 pg + 9 pg</text>
-        </g>
+        {lengths.map((bp, i) => (
+          <g key={bp} transform={`translate(58 ${55 + 24 * i})`}>
+            <text x="-11" y="6" fontSize="18" textAnchor="end" fill="currentColor">{labels[i]}</text>
+            <rect y="-3.5" width={bp * 0.00034} height="7" rx="3.5"
+              className="fill-[#a35c2d] dark:fill-[#e2ae70]">
+              <title>{`Chromosome ${labels[i]} · ${(bp * 0.00034).toFixed(1)} µm`}</title>
+            </rect>
+          </g>
+        ))}
       </svg>
       <figcaption className="mt-2 text-center text-base italic opacity-80">
-        One cell balances its volume of water plus 9 pg.
+        The dot and the DNA lengths share a scale. Line thickness is exaggerated.
       </figcaption>
     </figure>
   );
