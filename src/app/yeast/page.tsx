@@ -21,12 +21,16 @@ export default function YeastPage() {
           <h2 id="volume" className="text-3xl">1. Volume</h2>
           <p>
             Divide the space inside an 8.5-liter shoebox into 100 trillion
-            equal parts. Each part is <strong>85 µm³</strong>, about the
-            volume of a yeast cell.
+            equal parts. Each part is 85 µm³. That&apos;s approximately the volume of a yeast cell.<sup>
+              <a id="ref-statistics" href="#volume-statistics" aria-label="Footnote 1, statistics of yeast volume" className="px-1 underline">1</a>
+            </sup>
           </p>
           <p>
             For <i>Saccharomyces cerevisiae</i> in fermentation, we’ll start
-            with a working range of <strong>27–270 µm³</strong> per cell.
+            by assigning about 95% probability to a cell volume between{" "}
+            <strong>27 and 270 µm³</strong>.<sup>
+              <a id="ref-bayes" href="#volume-bayes" aria-label="Footnote 2, Bayesian analysis and constraints" className="px-1 underline">2</a>
+            </sup>
           </p>
 
           <figure className="py-3">
@@ -48,79 +52,116 @@ export default function YeastPage() {
             most 65 µm³ for everything outside it.
           </p>
 
-          <details className="border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e]">
-            <summary className="cursor-pointer underline-offset-4 hover:underline">
-              Assumptions and data
-            </summary>
-            <div className="mt-4 space-y-4 [&_a]:underline [&_a]:underline-offset-4">
-              <p>
-                The shoebox measures 34 × 25 × 10 cm. The comparison counts
-                cell volume alone, with no gaps between cells. The drawings
-                use ellipsoids with a length-to-width ratio of 1.25.
-              </p>
-              <p>
-                <strong>How wide a range?</strong> The endpoints are modeling
-                choices. We allow roughly a factor of three either side of
-                85 µm³. Some of the underlying studies report only averages
-                or medians, so the spread depends on assumptions about
-                variation within each study. We can’t assign a percentage
-                of fermentation cells that will fall inside this range.
-              </p>
-              <ul className="list-disc space-y-2 pl-5">
-                <li><strong>27–270 µm³</strong> for an initial model of ordinary fermentation.</li>
-                <li><strong>10–550 µm³</strong> to test sensitivity to growth phase and stress.</li>
-                <li><strong>1–5,000 µm³</strong> as a loose numerical check for implausible model outputs.</li>
-              </ul>
-              <p>
-                <strong>How extreme is the permissive model?</strong> In
-                our sample below, the smallest estimate (20 µm³) was 20 times
-                the 1 µm³ floor. The largest (116 µm³) was about 1/43 of the
-                5,000 µm³ ceiling.
-              </p>
-              <p>
-                Other experiments push closer to both limits. In one{" "}
-                <a href="https://doi.org/10.1073/pnas.2531280123">small-cell strain</a>,
-                the most common volume was about 9 µm³. In a{" "}
-                <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209301#pone-0209301-g004">giant-cell experiment</a>,
-                the group of largest mother cells averaged over 1,200 µm³,
-                about a quarter of our ceiling. Neither study establishes
-                a record for an individual cell.
-              </p>
-              <p>
-                For scale, a{" "}
-                <a href="https://doi.org/10.3390/s24196271">laser diffraction study</a>{" "}
-                reported median diameters of 4.61 and 5.73 µm in two yeast
-                suspensions, equivalent to spheres of 51 and 99 µm³. In{" "}
-                <a href="https://doi.org/10.1093/femsyr/foy052">cold fermentation</a>,
-                the reported critical diameter reached 10.2 µm, about 556 µm³
-                for a sphere. These measurements describe different stages
-                and populations.
-              </p>
-              <p>
-                <strong>One laboratory sample.</strong> For comparison, we used the{" "}
-                <a href="https://doi.org/10.7488/ds/3427">microscopy data</a>{" "}
-                from{" "}
-                <a href="https://doi.org/10.7554/eLife.79812">Pietsch et al. (2023)</a>,
-                figure 4. The authors estimated volumes from two-dimensional
-                outlines using a geometric model.
-              </p>
-              <p>
-                In <code className="break-all text-sm">Fig4_glucose_lowglucose_glucose_myo1_whi5.h5</code>,
-                we took one finite mother-cell volume per track from row 36
-                of <code>/M/vol</code> (counting from zero), about three
-                hours into the recording in 2% glucose. We included only
-                tracks with a bud previously detected in rows 0–35 of{" "}
-                <code>/M/births</code>. Bud volume is separate.
-              </p>
-              <VolumeDistribution />
-              <p>
-                Sorting the 205 estimates and setting aside five at each
-                end leaves 195 (95.1%), from 43.17 to 101.94 µm³. The median
-                was 62.61 µm³. This interval describes the spread in this
-                sample. It gives no guarantee that another sample will have the same range.
-              </p>
-            </div>
-          </details>
+          <aside aria-label="Footnotes" className="space-y-4 border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e] [&_a]:underline [&_a]:underline-offset-4">
+            <details>
+              <summary className="cursor-pointer font-semibold">1. Statistics of yeast volume</summary>
+              <div id="volume-statistics" className="mt-3 scroll-mt-16 space-y-4">
+                <p>
+                  How big is a typical cell? A{" "}
+                  <a href="https://doi.org/10.3390/s24196271">laser diffraction study</a>{" "}
+                  reported median diameters of 4.61 and 5.73 µm in two yeast
+                  suspensions. Spheres of those diameters occupy 51 and 99 µm³.
+                  We use 85 µm³ as a working estimate. The shoebox measures
+                  34 × 25 × 10 cm, and the drawings use ellipsoids 1.25 times
+                  as long as they are wide.
+                </p>
+                <p>
+                  In one sample of 205 mother cells, the median estimate was
+                  62.6 µm³. Setting aside five at each end left 195 cells
+                  between 43.2 and 101.9 µm³. That spread describes one strain
+                  at one point in time. It tells us little about newborn
+                  daughters or other fermentation conditions.
+                </p>
+                <VolumeDistribution />
+                <p>
+                  We used the{" "}
+                  <a href="https://doi.org/10.7488/ds/3427">microscopy data</a>{" "}
+                  from <a href="https://doi.org/10.7554/eLife.79812">Pietsch et al. (2023)</a>,
+                  figure 4. The authors inferred depth from cell outlines.
+                  In <code className="break-all text-sm">Fig4_glucose_lowglucose_glucose_myo1_whi5.h5</code>,
+                  we took one finite estimate per track at hour three in
+                  2% glucose (row 36 of <code>/M/vol</code>, counting from zero).
+                  We required a bud in rows 0–35 of <code>/M/births</code>{" "}
+                  and counted the mother alone.
+                </p>
+                <p>
+                  Our smallest and largest estimates were 20 and 116 µm³.
+                  In a <a href="https://doi.org/10.1073/pnas.2531280123">small-cell strain</a>,
+                  the most common volume was about 9 µm³. In a{" "}
+                  <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0209301#pone-0209301-g004">giant-cell experiment</a>,
+                  the largest size group averaged over 1,200 µm³, roughly a
+                  quarter of our permissive ceiling. Neither figure establishes
+                  a record for an individual cell.{" "}
+                  <a href="#ref-statistics" aria-label="Back to footnote 1 reference">↩</a>
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary className="cursor-pointer font-semibold">2. Bayesian analysis and physical constraints</summary>
+              <div id="volume-bayes" className="mt-3 scroll-mt-20 space-y-4">
+                <p>
+                  Two compartments occupying separate regions of a cell
+                  must fit inside it. That rule excludes impossible predictions.
+                  A prior tells us how much weight to give the possibilities
+                  that remain. A cell larger than 270 µm³ may be surprising,
+                  but it still fits our model.
+                </p>
+                <p>
+                  These are our starting probabilities for one cell before
+                  we know its strain or phase of fermentation. Each row
+                  includes the smaller ranges above it.
+                </p>
+                <table className="w-full text-left tabular-nums">
+                  <thead>
+                    <tr className="border-b border-[#cfc2ab] dark:border-[#51483e]">
+                      <th scope="col" className="pb-2">Volume (µm³)</th>
+                      <th scope="col" className="px-2 pb-2">Use</th>
+                      <th scope="col" className="pb-2 text-right">Prior mass</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="py-1">27–270</td>
+                      <td className="px-2">Ordinary fermentation</td>
+                      <td className="text-right">94.9%</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1">10–550</td>
+                      <td className="px-2">Growth phase and stress</td>
+                      <td className="text-right">99.1%</td>
+                    </tr>
+                    <tr>
+                      <td className="py-1">1–5,000</td>
+                      <td className="px-2">Permissive check</td>
+                      <td className="text-right">≈99.9995%</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>
+                  For volume <i>V</i> in µm³, we model ln(<i>V</i>/85) with
+                  two normal distributions centered at zero. We give 80% weight
+                  to a standard deviation of 0.36 and 20% to a wider one of 1.0.
+                  We chose this mix to put about 95% of the probability in
+                  the first range. The roughly six chances in a million
+                  outside the last range depend heavily on those assumptions.
+                </p>
+                <p>
+                  We can also let the wider component’s weight vary with a
+                  Beta(2, 8) prior. Its mean is 20%, so the table still applies
+                  to one cell. Fixing the weight at 10% or 40% moves the
+                  first probability to 97.4% or 89.9%, respectively.
+                </p>
+                <p>
+                  Suppose a new microscope image suggests a large cell.
+                  We give more weight to volumes that could plausibly produce
+                  that image, allowing for measurement error. The resulting
+                  distribution is our posterior. The rule that the parts must
+                  fit still holds for every possible volume.{" "}
+                  <a href="#ref-bayes" aria-label="Back to footnote 2 reference">↩</a>
+                </p>
+              </div>
+            </details>
+          </aside>
         </section>
       </article>
     </main>
