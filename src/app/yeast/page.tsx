@@ -260,6 +260,81 @@ export default function YeastPage() {
             </details>
           </aside>
         </section>
+        <section aria-labelledby="mass" className="mt-14 space-y-5">
+          <h2 id="mass" className="text-3xl">3. Mass</h2>
+          <p>
+            How much would the 100 trillion yeast cells from our shoebox
+            weigh? About <strong>9.4 kilograms</strong>. The same volume of
+            water weighs 8.5 kilograms.<sup>
+              <a id="ref-density" href="#mass-density" aria-label="Footnote 5, measuring yeast density" className="px-1 underline">5</a>
+            </sup>
+          </p>
+          <p>
+            A single 85 µm³ cell has a mass of about <strong>94 picograms</strong>,
+            including the water inside it.
+          </p>
+          <MassBalance />
+          <p>
+            Suppose we predict a mass of 170 pg from a yeast genome.
+            That’s plausible for a cell of 153 µm³. For a cell of 85 µm³,
+            the same prediction would make it twice as dense as water.
+            We can use density to check whether our predictions of mass
+            and volume make sense together.<sup>
+              <a id="ref-mass" href="#mass-prior" aria-label="Footnote 6, predicting mass from volume" className="px-1 underline">6</a>
+            </sup>
+          </p>
+          <aside aria-label="Mass footnotes" className="space-y-4 border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e] [&_a]:underline [&_a]:underline-offset-4">
+            <details>
+              <summary className="cursor-pointer font-semibold">5. Measuring yeast density</summary>
+              <div id="mass-density" className="mt-3 scroll-mt-16 space-y-4">
+                <p>
+                  <a href="https://doi.org/10.1128/jb.158.2.701-704.1984">Baldwin and Kubitschek (1984)</a>{" "}
+                  found an average density of 1.1126 g/mL for growing
+                  <i> S. cerevisiae</i> in a density gradient.{" "}
+                  <a href="https://doi.org/10.1073/pnas.0901851107">Bryan et al. (2010)</a>{" "}
+                  combined measurements of buoyant mass and volume. They
+                  reported 1.1029 g/mL for a different strain, W303.
+                  Both studies found that density varies over the cell cycle.
+                </p>
+                <p>
+                  We use 1.11 g/mL for the cell and approximately 1 g/mL
+                  for water. A cubic micrometer of water weighs about one
+                  picogram, a trillionth of a gram. The shoebox comparison
+                  adds up the cells alone, excluding any liquid between them.{" "}
+                  <a href="#ref-density" aria-label="Back to footnote 5 reference">↩</a>
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary className="cursor-pointer font-semibold">6. Predicting mass from volume</summary>
+              <div id="mass-prior" className="mt-3 scroll-mt-16 space-y-4">
+                <p>
+                  Mass equals density times volume. For each possible cell,
+                  we draw its volume once and use that same value to calculate
+                  both mass and minimum surface area.
+                </p>
+                <p className="text-center text-xl italic">m = ρV</p>
+                <p>
+                  As a first approximation, we treat density and volume as
+                  independent. For density ρ in g/mL we give ln(ρ/1.11) a
+                  normal distribution with mean zero and standard deviation
+                  0.02. This puts the middle 95% between 1.07 and 1.15 g/mL.
+                  We chose that spread to allow more variation than the
+                  difference between the two study averages. The studies
+                  alone can’t establish the spread across fermentations.
+                </p>
+                <p>
+                  With the <a href="#volume-bayes">volume prior</a>, the
+                  middle 95% of predicted wet masses spans about 29–302 pg.
+                  Fix the volume at 85 µm³ and that interval shrinks to
+                  91–98 pg. Most of our uncertainty about mass comes from
+                  the size of the cell.{" "}
+                  <a href="#ref-mass" aria-label="Back to footnote 6 reference">↩</a>
+                </p>
+              </div>
+            </details>
+          </aside>
+        </section>
       </article>
     </main>
   );
@@ -325,6 +400,57 @@ function VolumeDistribution() {
         ))}
       </svg>
       <figcaption className="text-center italic">Number of cells by volume (5 µm³ per bar)</figcaption>
+    </figure>
+  );
+}
+
+function MassBalance() {
+  return (
+    <figure className="py-2">
+      <svg viewBox="0 0 580 225" className="mx-auto w-full max-w-xl"
+        role="img" aria-label="An equal-arm balance. One 94 picogram yeast cell balances 85 picograms of water plus a 9 picogram weight.">
+        <defs>
+          <radialGradient id="water" cx="33%" cy="25%" r="78%">
+            <stop stopColor="#edf4ef" />
+            <stop offset=".65" stopColor="#99bfbd" />
+            <stop offset="1" stopColor="#497b81" />
+          </radialGradient>
+          <linearGradient id="brass">
+            <stop stopColor="#9b6030" />
+            <stop offset=".35" stopColor="#ffda93" />
+            <stop offset="1" stopColor="#aa6d33" />
+          </linearGradient>
+        </defs>
+        <g stroke="currentColor" strokeLinejoin="round" strokeLinecap="round" fill="none">
+          <path d="M215 180H365M245 180L283 158H297L335 180M283 158L288 32H292L297 158" strokeWidth="2" />
+          <path d="M106 36L290 20L474 36L290 31Z" fill="currentColor" strokeWidth="2" />
+          <circle cx="290" cy="26" r="9" fill="url(#brass)" strokeWidth="2" />
+          {[106, 474].map((x) => (
+            <g key={x} transform={`translate(${x},36)`}>
+              <path d="M-92 118L0 0L92 118" strokeWidth="1.6" />
+              <circle r="4" fill="currentColor" />
+              <path d="M-92 118H92Q80 136 0 136T-92 118Z" strokeWidth="2" />
+            </g>
+          ))}
+        </g>
+        <g transform="translate(106,119.1) rotate(-24)">
+          <ellipse rx="41.77" ry="33.42" fill="url(#cell-85-1-25)" stroke="#824126" strokeWidth="1.4" />
+          <ellipse rx="39" ry="31" fill="none" stroke="#ffe2a1" />
+        </g>
+        <circle cx="468" cy="118" r="36" fill="url(#water)" stroke="#497b81" strokeWidth="1.3" />
+        <path d="M442 109Q447 94 463 92" stroke="white" strokeWidth="4" opacity=".6" fill="none" strokeLinecap="round" />
+        <g fill="url(#brass)" stroke="#75431d" strokeWidth="1.5">
+          <circle cx="531" cy="119" r="6" />
+          <path d="M514 154L519 125H543L548 154Z" />
+        </g>
+        <g fill="currentColor" textAnchor="middle" fontSize="23">
+          <text x="106" y="208">94 pg</text>
+          <text x="474" y="208">85 pg + 9 pg</text>
+        </g>
+      </svg>
+      <figcaption className="mt-2 text-center text-base italic opacity-80">
+        One cell balances its volume of water plus 9 pg.
+      </figcaption>
     </figure>
   );
 }
