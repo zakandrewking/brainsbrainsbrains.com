@@ -48,8 +48,7 @@ export default function YeastPage() {
           </figure>
 
           <p>
-            Any prediction we make from the genome must respect that space. In an 85 µm³ cell, a 20 µm³ vacuole leaves at
-            most 65 µm³ for everything outside it.
+            Any prediction we make from the genome must respect that space.
           </p>
 
           <aside aria-label="Footnotes" className="space-y-4 border-t border-[#cfc2ab] pt-4 text-base dark:border-[#51483e] [&_a]:underline [&_a]:underline-offset-4">
